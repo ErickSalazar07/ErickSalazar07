@@ -2,7 +2,7 @@
 # FZF
 # -----------------------------------------------------------------------------
 
-source /usr/share/doc/fzf/examples/completion.zsh
+source <(fzf --zsh)
 
 # -----------------------------------------------------------------------------
 # Apariencia
@@ -15,14 +15,6 @@ export FZF_DEFAULT_OPTS="
 --margin=3%
 --color=dark
 "
-
-# -----------------------------------------------------------------------------
-# Ctrl + T
-# Buscar archivos del proyecto actual
-# Respeta .gitignore automáticamente
-# -----------------------------------------------------------------------------
-
-export FZF_CTRL_T_COMMAND='fdfind --type f --hidden --exclude .git'
 
 # -----------------------------------------------------------------------------
 # Exclusiones para búsquedas en $HOME
@@ -134,20 +126,3 @@ fzf_dirs_from_home() {
     --preview-window=right:60%
 }
 
-fzf_dirs_widget() {
-  local dir
-
-  dir=$(fzf_dirs_from_home) || return
-
-  LBUFFER+="$dir"
-}
-
-zle -N fzf_dirs_widget
-
-bindkey '^K' fzf_dirs_widget
-
-# -----------------------------------------------------------------------------
-# Keybindings oficiales
-# -----------------------------------------------------------------------------
-
-source /usr/share/doc/fzf/examples/key-bindings.zsh

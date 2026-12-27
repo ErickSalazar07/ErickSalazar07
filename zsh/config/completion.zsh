@@ -3,10 +3,11 @@
 # case sensitive completion
 CASE_SENSITIVE="true"
 
-# basic auto/tab completion
-autoload -U compinit
-zstyle ':completion:*' menu select
 zmodload zsh/complist
-compinit
 _comp_options+=(globdots) # include hidden files
 
+autoload -Uz compinit # load completion system
+
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump" # initialize completion with cached metadata file
+
+zstyle ':completion:*' menu select # enable interactive menu selection
