@@ -1,36 +1,69 @@
 [branch]
-	sort = -committerdate
+  sort = -committerdate
 
 [core]
-	editor = nvim
+  editor = nvim
+  pager  = delta
 
 [color]
-	ui = auto
+  ui = auto
 
 [diff]
-	colorMoved = default
-	mnemonicPrefix = true
+  colorMoved     = default
+  mnemonicPrefix = true
+  algorithm      = histogram
 
 [fetch]
-	prune = true
+  prune = true
 
 [help]
-	autocorrect = prompt
+  autocorrect = prompt
 
 [init]
-	defaultBranch = main
+  defaultBranch = main
 
 [pull]
-	ff = only
+  ff = only
 
 [push]
-	autoSetupRemote = true
+  autoSetupRemote = true
 
 [rebase]
-	autostash = true
+  autostash = true
 
 [tag]
-	sort = version:refname
+  sort = version:refname
+  gpgsign = true
+
+[user]
+  email      = erick.salazarsu@gmail.com
+  name       = Erick Salazar Suarez
+  signingkey = /home/erick/.ssh/github.pub
 
 [alias]
-	l = log --oneline
+  l = log --oneline
+
+[gpg]
+  format = ssh
+
+[commit]
+  gpgsign = true
+
+[gpg "ssh"]
+  allowedSignersFile = /home/erick/.ssh/allowed_signers
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  features     = mellow-barbet
+  syntax-theme = rose-pine-moon
+  side-by-side = false
+  line-numbers = true
+  navigate     = true
+
+[merge]
+  conflictstyle = zdiff3
+
+[include]
+  path = ~/.config/delta/themes.gitconfig
